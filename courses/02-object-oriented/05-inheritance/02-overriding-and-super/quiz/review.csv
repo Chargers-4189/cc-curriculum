@@ -1,0 +1,11 @@
+question,answer,answer_2,answer_3,incorrect_1,incorrect_2,incorrect_3
+What does it mean when a subclass overrides a method?,It writes its own version of an inherited method with the same name and parameters,,,It adds a method with the same name but different parameters,It deletes the superclass's method,It calls the superclass's method
+"Wolf extends Canine, Canine extends Animal. Canine overrides roam(), and Wolf doesn't. Which roam() runs for new Wolf().roam()?",Canine's,,,Wolf's,Animal's,It won't compile
+What does @Override do?,Makes the compiler check that the method really overrides something,,,Makes the method override its superclass,Makes the method run first,Hides the superclass's method
+Shape has public void playSound(). Amoeba writes public void playsound() with no @Override. What happens with amoeba.playSound()?,It runs Shape's playSound(),,,It runs Amoeba's playsound(),It won't compile,It crashes
+What does super.describe() do inside Circle's describe()?,Runs the superclass version of describe(),,,Runs Circle's own describe(),Makes a new Shape,Calls the Shape constructor
+Which method declarations can override public void playSound() in Shape? (select all that apply),public void playSound(),@Override public void playSound(),,private void playSound(),public void playSound(String file),public int playSound()
+B has public void p(double i). A extends B and adds public void p(int i). Is p(int i) overriding or overloading?,Overloading,,,Overriding,Both,Neither: it won't compile
+"Shape's only constructor is Shape(String name, double w, double h). Square's constructor doesn't call super(...). What happens?",It won't compile,,,Square gets a default name and size,It crashes when you make a Square,Nothing: constructors are inherited
+"Hippo extends Animal, and both constructors print a line. What prints for new Hippo()?",Animal's line then Hippo's line,,,Hippo's line then Animal's line,Only Hippo's line,Only Animal's line
+Which are true about final? (select all that apply),A final method can't be overridden,A final class can't be extended,String is a final class,A final method can't be called,A final class can't have objects,A final method has to be private

@@ -10,7 +10,8 @@ anything that isn't on the site yet gets made (its id is saved in tools/lms/ids.
     ccm publish courses/02-object-oriented   # make a new course
 
 A new course only gets made when you name its folder, and it starts unpublished so you can look it
-over. New lessons, homework, and check-ins are published right away. Names come from course.yaml,
+over. New lessons, homework, and check-ins are published right away, unless you add --draft: then
+they're made unpublished, and you publish each one on the site when it's ready. Names come from course.yaml,
 chapter.yaml, the lesson folder ("02-for-loops" is "For Loops"), and "<title> (Homework)". You can
 rename things on the site later and publishing will leave the names alone.
 
@@ -19,8 +20,9 @@ create, read, and update for courses, chapters, activities, and assignments).
 
 After each publish, tools/lms/published.json remembers what each page looked like. If someone
 edits a page on the site after that, publishing skips it and shows you the changes. Use ccm pull
-to copy them into the repo, or --force to replace them. Pages are also skipped if their number of
-images doesn't match the markdown, or if they have a block the markdown can't make (like a video).
+to copy them into the repo, or --force to replace them. For a page with no images, new images in
+Markdown become upload notes. Add the images in the editor, remove the notes, and publish again.
+Pages with existing images still require matching image counts, since images are reused in order.
 """
 from __future__ import annotations
 
@@ -106,7 +108,13 @@ def fingerprint(obj) -> str:
 
 def remember(act: str, live) -> None:
     STATE[act] = fingerprint(live)
-    STATE_FILE.write_text(json.dumps(dict(sorted(STATE.items())), indent=2) + "\n", encoding="utf-8")
+    write_state()
+
+
+def write_state() -> None:
+    STATE_FILE.write_text(
+        json.dumps(dict(sorted(STATE.items())), indent=2) + "\n", encoding="utf-8"
+    )
 
 
 CREATED: set[str] = set()  # pages made by this run
@@ -311,9 +319,14 @@ def node_types(doc) -> set[str]:
     return out
 
 
-def images(doc) -> list[dict]:
+def images(doc, *, include_notes: bool = False) -> list[dict]:
     out: list[dict] = []
-    walk(doc, lambda n: out.append(n) if n.get("type") == "blockImage" else None)
+
+    def collect(node):
+        if node.get("type") == "blockImage" or (include_notes and is_image_note(node)):
+            out.append(node)
+
+    walk(doc, collect)
     return out
 
 
@@ -342,6 +355,30 @@ def image_note(src: str) -> dict:
     return {"type": "callout", "attrs": {"type": "warning", "dismissible": False}, "content": [
         {"type": "paragraph", "content": [{"type": "text", "text": f"Add the image {src} from the repo here, "
                                            "then delete this note."}]}]}
+
+
+def is_image_note(node: dict) -> bool:
+    if node.get("type") != "callout":
+        return False
+    lines = page_text({"content": [node]})
+    return (
+        len(lines) == 1
+        and lines[0].startswith("Add the image ")
+        and lines[0].endswith(" from the repo here, then delete this note.")
+    )
+
+
+def waiting_state(doc: dict, sources: list[str]) -> str:
+    """Track the page while allowing upload notes to become images in the same places."""
+
+    def with_slots(node):
+        if node.get("type") == "blockImage" or is_image_note(node):
+            return {"type": "__image"}
+        if node.get("content"):
+            return {**node, "content": [with_slots(c) for c in node["content"]]}
+        return node
+
+    return f"{WAITING}:{fingerprint([sources, normalized(with_slots(trimmed(doc)))])}"
 
 
 def normalized(node):
@@ -573,7 +610,7 @@ class Creator:
         a = self.api.post("/activities/", {
             "name": lesson_title(lesson), "chapter_id": chapter, "activity_type": "TYPE_DYNAMIC",
             "activity_sub_type": "SUBTYPE_DYNAMIC_PAGE", "content": {"type": "doc", "content": []},
-            "published": True})
+            "published": not self.args.draft})
         section("lessons")[key(lesson)] = a["activity_uuid"].removeprefix("activity_")
         CREATED.add(section("lessons")[key(lesson)])
         self.save()
@@ -607,7 +644,7 @@ class Creator:
                           auto_grading: bool) -> dict:
         a = self.api.post("/activities/", {
             "name": title, "chapter_id": chapter, "activity_type": "TYPE_ASSIGNMENT",
-            "activity_sub_type": "SUBTYPE_ASSIGNMENT_ANY", "content": {}, "published": True})
+            "activity_sub_type": "SUBTYPE_ASSIGNMENT_ANY", "content": {}, "published": not self.args.draft})
         asg = self.api.post("/assignments/", {
             "title": title, "description": description, "due_date": None,
             "grading_type": "PERCENTAGE", "ungraded": False, "auto_grading": auto_grading,
@@ -616,7 +653,8 @@ class Creator:
             "activity_id": a["id"]})
         for task in tasks:
             self.api.post(f"/assignments/{asg['assignment_uuid']}/tasks", task)
-        self.api.put(f"/assignments/{asg['assignment_uuid']}", {"published": True})
+        if not self.args.draft:
+            self.api.put(f"/assignments/{asg['assignment_uuid']}", {"published": True})
         return a
 
 
@@ -626,44 +664,71 @@ def publish_lesson(api: Api, folder: Path, act: str, args) -> str:
     built = build.build_lesson(folder)
     path = f"/activities/activity_{act}"
     live = (api.get(path) or {}).get("content") or {}
-    imgs = images(live)
-    need = len(built["images"])
-    if need and not imgs and not (live.get("content") or []):
-        # A brand-new, empty page. API tokens can't upload images, so mark where each one goes.
-        if args.dry_run:
-            return f"would fill in the page ({need} image(s) to add by hand after)"
-        notes = [image_note(src) for src in built["images"]]
-        api.put(path, {"content": fill_images(built["content"], notes)})
-        STATE[act] = WAITING
-        STATE_FILE.write_text(json.dumps(dict(sorted(STATE.items())), indent=2) + "\n", encoding="utf-8")
-        return (f"filled in; now add {need} image(s) in the editor where the notes say "
-                f"({', '.join(built['images'])}), then run this again")
-    if need != len(imgs) and not args.force:
-        if "from the repo here, then delete this note" in json.dumps(live):
-            return (f"SKIPPED: waiting for images. Add {need} image(s) in the editor where the "
-                    f"notes say (it has {len(imgs)} so far), then run this again")
-        return f"SKIPPED: the page has {len(imgs)} image(s), the markdown has {need}"
+    slots = images(live, include_notes=True)
+    imgs = [node for node in slots if node.get("type") == "blockImage"]
+    sources = built["images"]
+    need = len(sources)
+    pending = len(slots) - len(imgs)
+    if pending and need:
+        return (
+            f"SKIPPED: waiting for images. Replace the {pending} upload note(s) with images "
+            "in the editor, then run this again"
+        )
+    add_notes = need > 0 and not imgs
+    if need != len(imgs) and not add_notes:
+        if not args.force:
+            return (
+                f"SKIPPED: the page has {len(imgs)} image(s), the markdown has {need}"
+            )
+        if need > len(imgs):
+            return (
+                "SKIPPED: not enough images on the page to fill the markdown's images"
+            )
     extra = node_types(live) - node_types(built["content"]) - {"blockImage", None}
     if extra and not args.force:
         return f"SKIPPED: the page has blocks that aren't in the markdown ({', '.join(sorted(extra))})"
-    if need > len(imgs):
-        return "SKIPPED: not enough images on the page to fill the markdown's images"
-    content = fill_images(built["content"], imgs)
+    content = fill_images(
+        built["content"], [image_note(src) for src in sources] if add_notes else imgs
+    )
     if same(trimmed(content), trimmed(live)):
         if not args.dry_run and STATE.get(act) != fingerprint(trimmed(live)):
             remember(act, trimmed(live))
         return "up to date"
     diff = changes(page_text(live), page_text(content))
-    # Images were just added by hand: that's the only change we expected, so the text should match.
-    added_images = STATE.get(act) == WAITING and page_text(live) == page_text(content)
-    if edited_on_site(act, trimmed(live)) and not added_images and not args.force:
-        why = ("it changed on the site since the last publish" if act in STATE
-               else "it hasn't been published from the repo yet, so it might have edits from the site")
-        return (f"SKIPPED: {why}. Copy the site's changes into the repo, or use --force to replace them "
-                f"(- site, + repo):\n{diff}")
+    state = STATE.get(act)
+    # Older pages only recorded a waiting flag and used the page text to check for edits.
+    added_images = not add_notes and (
+        (state == WAITING and page_text(live) == page_text(content))
+        or (
+            (state or "").startswith(WAITING + ":")
+            and state == waiting_state(live, sources)
+        )
+    )
+    empty_image_page = add_notes and not live.get("content")
+    if not (empty_image_page or added_images or args.force) and edited_on_site(
+        act, trimmed(live)
+    ):
+        why = (
+            "it changed on the site since the last publish"
+            if act in STATE
+            else "it hasn't been published from the repo yet, so it might have edits from the site"
+        )
+        return (
+            f"SKIPPED: {why}. Copy the site's changes into the repo, or use --force to replace them "
+            f"(- site, + repo):\n{diff}"
+        )
     if args.dry_run:
+        if add_notes:
+            return f"would add {need} image upload note(s) ({', '.join(sources)}); page changes (- site, + repo):\n{diff}"
         return f"would update (- site, + repo):\n{diff}"
     api.put(path, {"content": content})
+    if add_notes:
+        STATE[act] = waiting_state(content, sources)
+        write_state()
+        return (
+            f"filled in with {need} image upload note(s) ({', '.join(sources)}); "
+            "replace them in the editor, then publish again"
+        )
     remember(act, trimmed((api.get(path) or {}).get("content") or {}))
     return "updated"
 
@@ -728,6 +793,8 @@ def main() -> int:
                     help="only these course / chapter / lesson / homework folders (default: every course on the site)")
     ap.add_argument("--dry-run", action="store_true", help="check what would change without uploading")
     ap.add_argument("--force", action="store_true", help="skip the safety checks")
+    ap.add_argument("--draft", action="store_true",
+                    help="make new lessons, homework and check-ins unpublished (pages already on the site stay as they are)")
     args = ap.parse_args()
 
     on_site = set(IDS.get("courses") or {})

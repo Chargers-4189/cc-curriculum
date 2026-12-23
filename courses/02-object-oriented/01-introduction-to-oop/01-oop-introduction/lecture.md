@@ -25,7 +25,7 @@ This course goes through the four main pillars of object-oriented programming:
 | **Classes and Objects** | Classes, objects, and how reference variables work |
 | **Building Classes** | Object behavior, constructors, and **encapsulation** |
 | **Working with Objects** | Static and final, objects in methods and arrays, and ArrayList |
-| **Inheritance** | <!-- planned --> |
+| **Inheritance** | Superclasses and subclasses, overriding, `super`, and the `Object` class |
 | **Polymorphism** | <!-- planned --> |
 | **Abstraction** | <!-- planned --> |
 

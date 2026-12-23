@@ -1,0 +1,9 @@
+label,input,output,hidden
+Runs main,,"Intake: off
+Shooter: off
+Intake is off
+Intake picked up a game piece
+Shooter fired at 4000 RPM
+Shooter is off
+Intake: on
+Shooter: off",

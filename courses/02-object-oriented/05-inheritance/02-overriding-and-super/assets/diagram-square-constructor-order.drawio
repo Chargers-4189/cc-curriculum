@@ -1,0 +1,40 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="square-constructor-order" name="Making one Square">
+    <mxGraphModel dx="600" dy="460" grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Making one Square" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=24;fontStyle=1;fontColor=#172A45;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="490" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="start" value="&lt;b&gt;1. &lt;code&gt;new Square()&lt;/code&gt;&lt;/b&gt;&lt;br&gt;Java creates one Square object and starts Square()." style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBFC;strokeColor=#315884;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#172A45;" vertex="1" parent="1">
+          <mxGeometry x="20" y="62" width="490" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="call-shape" value="&lt;b&gt;2. &lt;code&gt;Square()&lt;/code&gt; calls &lt;code&gt;Shape(...)&lt;/code&gt;&lt;/b&gt;&lt;br&gt;It passes the starting values with super(&amp;quot;square&amp;quot;, 50, 50)." style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBFC;strokeColor=#315884;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#172A45;" vertex="1" parent="1">
+          <mxGeometry x="20" y="148" width="490" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="call-object" value="&lt;b&gt;3. &lt;code&gt;Shape(...)&lt;/code&gt; calls &lt;code&gt;Object()&lt;/code&gt;&lt;/b&gt;&lt;br&gt;Object() finishes first." style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBFC;strokeColor=#315884;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#172A45;" vertex="1" parent="1">
+          <mxGeometry x="20" y="234" width="490" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="return-shape" value="&lt;b&gt;4. &lt;code&gt;Shape(...)&lt;/code&gt; finishes&lt;/b&gt;&lt;br&gt;It sets name, width and height on the Square object." style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCF5EA;strokeColor=#247357;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#172A45;" vertex="1" parent="1">
+          <mxGeometry x="20" y="320" width="490" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="return-square" value="&lt;b&gt;5. &lt;code&gt;Square()&lt;/code&gt; finishes&lt;/b&gt;&lt;br&gt;The reference to the finished object is stored in square." style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCF5EA;strokeColor=#247357;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#172A45;" vertex="1" parent="1">
+          <mxGeometry x="20" y="406" width="490" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="start-to-shape" style="endArrow=block;endSize=8;strokeWidth=2;strokeColor=#315884;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="start" target="call-shape" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="shape-to-object" style="endArrow=block;endSize=8;strokeWidth=2;strokeColor=#315884;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="call-shape" target="call-object" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="object-to-shape" style="endArrow=block;endSize=8;strokeWidth=2;strokeColor=#247357;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="call-object" target="return-shape" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="shape-to-square" style="endArrow=block;endSize=8;strokeWidth=2;strokeColor=#247357;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="return-shape" target="return-square" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

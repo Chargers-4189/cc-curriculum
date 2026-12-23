@@ -168,7 +168,7 @@ class Markdown:
                 out.append(text)
             elif t == "heading":
                 out.append("#" * int((n.get("attrs") or {}).get("level", 2)) + " " + self.inline(n.get("content")))
-            elif t == "blockImage":
+            elif t == "blockImage" or P.is_image_note(n):
                 out.append(self.image())
             elif t == "codeBlock":
                 lang = (n.get("attrs") or {}).get("language") or ""
@@ -345,7 +345,9 @@ class Pulled:
         self.current = (lesson / "lecture.md").read_text(encoding="utf-8")
         text, self.warnings = to_markdown(lesson, self.live)
         self.text = keep_repo_lines(self.current, text)
-        rebuilt = P.fill_images(rebuild(lesson, self.text), P.images(self.live))
+        slots = P.images(self.live, include_notes=True)
+        self.has_image_notes = any(P.is_image_note(node) for node in slots)
+        rebuilt = P.fill_images(rebuild(lesson, self.text), slots)
         self.exact = json.dumps(loose(P.normalized(P.trimmed(rebuilt))), sort_keys=True) == \
             json.dumps(loose(P.normalized(self.live)), sort_keys=True)
 
@@ -369,7 +371,8 @@ class Pulled:
 
     def save(self) -> None:
         (self.lesson / "lecture.md").write_text(self.text, encoding="utf-8")
-        P.remember(self.act, self.live)
+        if not self.has_image_notes:
+            P.remember(self.act, self.live)
         print(P.paint("32", f"saved {P.key(self.lesson)}/lecture.md"))
 
 
@@ -466,7 +469,7 @@ def main() -> int:
             page = Pulled(api, le)
             if not page.differs:
                 # Saved in the editor but nothing that matters changed: count it as published.
-                if page.exact:
+                if page.exact and not page.has_image_notes:
                     P.remember(page.act, page.live)
                 continue
             changed.append(page)
