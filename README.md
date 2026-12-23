@@ -226,9 +226,9 @@ ccm publish courses/02-object-oriented                        # make a new cours
 
 Some things to know:
 
-- New courses are unpublished at first so you can look them over. New lessons, homework, and check-ins are published right away.
+- New courses are unpublished at first so you can look them over. New lessons, homework, and check-ins are published right away, unless you add `--draft`. Then they start unpublished, and you publish each one on the site when it's ready.
 - If someone edited a page on the site, publishing will skip it. Run `ccm pull 1.2.1` to copy those edits into the repo, or use `--force` to replace them.
-- Images have to be added in the editor. New pages will have a note where each image goes.
+- Images have to be added in the editor. When you add images to a lesson that has no images on the site yet, `ccm publish` puts upload notes in the page. Replace each note with its image, then run `ccm publish` again. For a lesson that already has images, keep the site's images in the same order as the Markdown links.
 - In a lesson, `{{user.first_name}}` shows the student's name and `[General](community:community_<uuid>)` links to a community.
 - Commit `tools/lms/ids.yaml` and `tools/lms/published.json` after you publish.
 

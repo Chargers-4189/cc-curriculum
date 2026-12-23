@@ -25,6 +25,7 @@ chapters:  # chapter folder (under courses/) -> chapter id
   02-object-oriented/02-classes-and-objects: 15
   02-object-oriented/03-building-classes: 16
   02-object-oriented/04-working-with-objects: 17
+  02-object-oriented/05-inheritance: 18
 
 lessons:  # lesson folder (under courses/) -> activity
   00-start-here/01-introduction/01-welcome: b1106058-5ac8-4e3c-bfa0-19c4d8210857
@@ -62,6 +63,9 @@ lessons:  # lesson folder (under courses/) -> activity
   02-object-oriented/04-working-with-objects/01-static-and-final: 20f4ef2e-da78-4544-8894-db0bf395b854
   02-object-oriented/04-working-with-objects/02-objects-in-methods-and-arrays: e7b8d0f4-c30a-4ff8-a3a0-ba0ca15efe64
   02-object-oriented/04-working-with-objects/03-array-lists: fcbe9950-88dd-43fd-a00b-65064dee3c72
+  02-object-oriented/05-inheritance/01-superclasses-and-subclasses: 2c6f0c37-4581-4e53-af4f-3c12593bc14a
+  02-object-oriented/05-inheritance/02-overriding-and-super: 8145b539-d7aa-4ae4-ab0f-768111224d87
+  02-object-oriented/05-inheritance/03-the-object-class: ca3d9bd6-c974-497e-9fc6-e1e2ca327784
 
 homework:  # exercise name -> assignment activity
   subtraction-quiz: 936b587c-319f-435d-b47f-4ba8fff6b3ea
@@ -80,6 +84,9 @@ homework:  # exercise name -> assignment activity
   savings-accounts: 4b4df01a-89ff-4489-99cd-feb17b2ee103
   match-results: a22c28cb-c6b4-47e7-8a45-34231c2af85d
   team-roster: 93a91a1e-1b9c-43f5-931d-dfe46c2cce58
+  triangle-class: dbbfb7cd-fb0d-463b-81f2-896b447b13b3
+  checking-and-savings: 2e033241-0366-42e8-97be-b29515f3baaa
+  school-directory: b3b879ca-a56e-4b69-ac8e-58b3511e8645
 
 checkins:  # check-in file (under courses/) -> assignment activity
   01-fundamentals/check-ins/check-in-1.yaml: 76419dc5-6620-43d1-9331-0c08e9567e73

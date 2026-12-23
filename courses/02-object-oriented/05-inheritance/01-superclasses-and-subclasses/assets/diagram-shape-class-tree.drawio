@@ -1,0 +1,44 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="shape-class-tree" name="Shape Wars class tree">
+    <mxGraphModel dx="600" dy="240" grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Shape Wars class tree" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=24;fontStyle=1;fontColor=#172A45;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="500" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="shape" value="&lt;b&gt;Shape&lt;/b&gt;&lt;br&gt;superclass" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBFC;strokeColor=#315884;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#172A45;" vertex="1" parent="1">
+          <mxGeometry x="180" y="68" width="180" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="square" value="&lt;b&gt;Square&lt;/b&gt;&lt;br&gt;subclass" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCF5EA;strokeColor=#247357;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#172A45;" vertex="1" parent="1">
+          <mxGeometry x="20" y="202" width="140" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="circle" value="&lt;b&gt;Circle&lt;/b&gt;&lt;br&gt;subclass" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCF5EA;strokeColor=#247357;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#172A45;" vertex="1" parent="1">
+          <mxGeometry x="200" y="202" width="140" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="triangle" value="&lt;b&gt;Triangle&lt;/b&gt;&lt;br&gt;subclass" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCF5EA;strokeColor=#247357;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#172A45;" vertex="1" parent="1">
+          <mxGeometry x="380" y="202" width="140" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="square-extends-shape" style="endArrow=block;endFill=0;endSize=12;strokeWidth=2;strokeColor=#315884;exitX=0.5;exitY=0;entryX=0.2;entryY=1;" edge="1" source="square" target="shape" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="90" y="167"/>
+              <mxPoint x="216" y="167"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="circle-extends-shape" style="endArrow=block;endFill=0;endSize=12;strokeWidth=2;strokeColor=#315884;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" source="circle" target="shape" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="triangle-extends-shape" style="endArrow=block;endFill=0;endSize=12;strokeWidth=2;strokeColor=#315884;exitX=0.5;exitY=0;entryX=0.8;entryY=1;" edge="1" source="triangle" target="shape" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="167"/>
+              <mxPoint x="324" y="167"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

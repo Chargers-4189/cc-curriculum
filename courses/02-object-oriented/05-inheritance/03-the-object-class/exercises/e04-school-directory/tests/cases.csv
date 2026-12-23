@@ -1,0 +1,11 @@
+label,input,output,hidden
+Runs main,,"Person: Ana Lopez <ana@example.com>
+Student: Ben Ortiz <ben@example.com>, sophomore
+Employee: Cy Park <cy@example.com>, office 204
+Faculty: Dee Shah <dee@example.com>, office 118, Professor
+Student: Ben Ortiz <ben@example.com>, junior
+true
+false
+false
+[Ben Ortiz <ben@example.com>, junior, Eli Grant <eli@example.com>, freshman]
+true",

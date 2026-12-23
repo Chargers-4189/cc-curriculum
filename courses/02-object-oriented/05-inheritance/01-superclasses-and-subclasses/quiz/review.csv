@@ -1,0 +1,11 @@
+question,answer,answer_2,answer_3,incorrect_1,incorrect_2,incorrect_3
+What keyword makes one class a subclass of another?,extends,,,inherits,super,implements
+"In class Square extends Shape, which one is the superclass?",Shape,,,Square,Both,Neither
+Shape has a public rotate() method. Square extends Shape and doesn't write rotate(). What happens with square.rotate()?,It runs Shape's rotate(),,,It won't compile,It crashes,Nothing happens
+Shape has private double width. Square extends Shape. Can code in Square use width directly?,No. Square can use the public methods Shape provides to access width.,,,"Yes, Square inherits it","Yes, but only in the constructor","No, and a Square has no width at all"
+Which does a subclass inherit from its superclass? (select all that apply),Public methods,Public instance variables,,Constructors,Private methods it can call directly,All private instance variables
+Circle and Square both extend Shape. Only Circle adds getRadius(). Can you call getRadius() on a Square?,"No, getRadius() belongs to Circle",,,"Yes, it's in the same tree","Yes, if it's public","Yes, Square gets it through Shape"
+What is the most classes that one class can extend directly?,One,,,Two,As many as it wants,None
+Which pass the IS-A test? (select all that apply),Guitar extends Instrument,Beagle extends Dog,Wolf extends Animal,Oven extends Kitchen,Metal extends Titanium,Engine extends Car
+A Bathroom has a Tub. How should we write that?,Bathroom has a Tub instance variable,,,Bathroom extends Tub,Tub extends Bathroom,Both classes extend Room
+"Wolf extends Canine, and Canine extends Animal. Which are true? (select all that apply)",A Wolf is a Canine,A Wolf is an Animal,A Wolf can use Animal's public methods,An Animal is a Wolf,A Canine is a Wolf,A Wolf must write its own sleep() to call it

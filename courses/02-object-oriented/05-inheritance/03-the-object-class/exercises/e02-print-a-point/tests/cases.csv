@@ -1,0 +1,5 @@
+label,input,output,hidden
+Runs main,,"(0, 0)
+Drive to (3, 4)
+The goal moved to (2, 6)
+Path: [(0, 0), (1, 3), (2, 6)]",

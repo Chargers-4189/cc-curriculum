@@ -1,0 +1,33 @@
+label,input,output,hidden
+"3, 4, 5 red","3 4 5
+red
+true","Enter three sides: Enter a color: Filled? (true or false): Sides: 3.0, 4.0, 5.0
+Area: 6.00
+Perimeter: 12.00
+Color: red
+Filled: true
+A default triangle is white with area 0.43",
+"6, 6, 6 blue","6 6 6
+blue
+false","Enter three sides: Enter a color: Filled? (true or false): Sides: 6.0, 6.0, 6.0
+Area: 15.59
+Perimeter: 18.00
+Color: blue
+Filled: false
+A default triangle is white with area 0.43",
+"5, 5, 8 green","5 5 8
+green
+true","Enter three sides: Enter a color: Filled? (true or false): Sides: 5.0, 5.0, 8.0
+Area: 12.00
+Perimeter: 18.00
+Color: green
+Filled: true
+A default triangle is white with area 0.43",yes
+"2.5, 3.5, 4 yellow","2.5 3.5 4
+yellow
+false","Enter three sides: Enter a color: Filled? (true or false): Sides: 2.5, 3.5, 4.0
+Area: 4.33
+Perimeter: 10.00
+Color: yellow
+Filled: false
+A default triangle is white with area 0.43",yes

@@ -1,0 +1,11 @@
+question,answer,answer_2,answer_3,incorrect_1,incorrect_2,incorrect_3
+public class Robot { ... } doesn't say extends. What is its superclass?,Object,,,It doesn't have one,Robot,Main
+Robot inherits toString() from Object. What does System.out.println(bolt) print when bolt is a Robot?,Something like Robot@7ad041f3,,,Bolt,Nothing,It won't compile
+Which method does println call to turn an object into text?,toString(),,,equals(),getClass(),print()
+Which is a correct toString() for Robot?,public String toString() { return name; },,,public void toString() { System.out.println(name); },public String toString(Robot r) { return r.name; },private String toString() { return name; }
+"String a = ""FRC""; String b = new String(""FRC""); What is a == b?",false,,,true,It won't compile,It crashes
+What does == check when used on two references?,Whether they point to the same object,,,Whether the objects have the same values,Whether they're the same class,Whether both are null
+"Robot inherits equals from Object. If a and b are separate robots with the same name and team number, what does a.equals(b) return?",false,,,true,It won't compile,It crashes
+What parameter type do you use to override equals(Object o)?,Object,,,Robot,String,It has no parameter
+Why might team.contains(new Robot(...)) be false even though a robot with the same values is in the list?,Robot doesn't override equals,,,contains only works on Strings,The list needs to be sorted,contains uses toString()
+Which come from the Object class? (select all that apply),toString(),equals(Object o),getClass(),getName(),size(),move()

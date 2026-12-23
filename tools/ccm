@@ -1648,7 +1648,7 @@ Instructors (inside a clone of the repo):
   ccm check                   run every exercise's tests against its solution
   ccm cases [--fill]          rebuild MainTest.java (--fill: run solutions to fill empty outputs)
   ccm export [address]        quizzes -> Markdown with answer keys
-  ccm publish [folder]...     upload to Charging Courses (--dry-run, --force)
+  ccm publish [folder]...     upload to Charging Courses (--dry-run, --force, --draft)
   ccm pull [address]          pick which site edits to bring back (a course, chapter or lesson)
   ccm release [--dry-run]     tag a release so students get the new material
   ccm instructor on|off       show these commands in ccm help everywhere

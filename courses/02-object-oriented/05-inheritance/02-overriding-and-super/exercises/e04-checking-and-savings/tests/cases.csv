@@ -1,0 +1,11 @@
+label,input,output,hidden
+Runs main,,"Savings Account #1001: $500.00
+Checking Account #1002: $200.00 (can go $100.00 below $0)
+--- Savings ---
+Declined: savings can't go below $0
+Savings Account #1001: $400.00
+--- Checking ---
+Checking Account #1002: $-50.00 (can go $100.00 below $0)
+Declined: over the overdraft limit
+Checking Account #1002: $-100.00 (can go $100.00 below $0)
+Checking Account #1002: $200.00 (can go $100.00 below $0)",

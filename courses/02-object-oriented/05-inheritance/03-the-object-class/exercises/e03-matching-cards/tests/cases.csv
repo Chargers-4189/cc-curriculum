@@ -1,0 +1,11 @@
+label,input,output,hidden
+Runs main,,"Ace of Spades == Ace of Spades: false
+Ace of Spades equals Ace of Spades: true
+Ace of Spades equals Ace of Hearts: false
+Ace of Spades equals King of Spades: false
+Ace of Spades equals ""Ace of Spades"": false
+Hand: [Seven of Clubs, Queen of Hearts, Ace of Spades]
+Has the Queen of Hearts? true
+Has the Queen of Spades? false
+The Ace of Spades is at index 2
+Hand: [Queen of Hearts, Ace of Spades]",
